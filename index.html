@@ -1,168 +1,173 @@
 <!DOCTYPE html>
 <html lang="zh-CN">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>开席倒计时</title>
-<style>
-*{box-sizing:border-box}
-html,body{margin:0;width:100%;height:100%;background:#9e2416}
-body{display:grid;place-items:center;overflow:hidden;font-family:"PingFang SC","Microsoft YaHei",serif}
-.stage{
-  position:relative;
-  width:min(100vw,177.7778vh);
-  aspect-ratio:16/9;
-  overflow:hidden;
-  background:#c9361c;
-}
-.poster{
-  position:absolute;inset:0;width:100%;height:100%;
-  background: radial-gradient(ellipse at center,#d83b20 0%,#b02414 100%);
-}
-.countdown{
-  position:absolute;left:31.5%;top:37.15%;width:37.1%;height:16.0%;
-  display:grid;grid-template-columns:repeat(4,1fr);gap:1.3%;
-}
-.unit{
-  min-width:0;border-radius:13%;background:#fff0cf;
-  display:flex;flex-direction:column;align-items:center;justify-content:center;
-  color:#c92f1c;box-shadow:0 2px 7px rgba(91,20,10,.12);
-}
-.num{font-family:Georgia,"Times New Roman",serif;font-weight:700;font-size:clamp(18px,4.8vw,5.2vh);line-height:1.05}
-.label{font-size:clamp(10px,1.4vw,2.1vh);margin-top:3%;font-weight:600}
-.elapsed{
-  display:none;position:absolute;left:25%;top:38%;width:50%;height:15%;
-  align-items:center;justify-content:center;text-align:center;
-  color:#fff0d0;font-size:clamp(17px,2.8vw,4vh);font-weight:600;
-  text-shadow:0 2px 5px rgba(120,25,10,.35);
-}
-/*左下角宾果*/
-.bingo{
-  position:absolute;
-  left:4%;
-  bottom:6%;
-  width:14vh;
-  height:14vh;
-}
-/*右下角两只小猫*/
-.cat1{
-  position:absolute;
-  right:4%;
-  bottom:6%;
-  width:12vh;
-  height:12vh;
-}
-.cat2{
-  position:absolute;
-  right:16%;
-  bottom:6%;
-  width:12vh;
-  height:12vh;
-}
-@media (max-aspect-ratio:16/9){.stage{width:100vw}}
-</style>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>吉时倒计时</title>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      min-height: 100vh;
+      min-height: 100dvh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 24px;
+      font-family: "PingFang SC", "Microsoft YaHei", sans-serif;
+      background: linear-gradient(135deg, #7f1010, #c52828 55%, #e34b35);
+      overflow: hidden;
+    }
+
+    .card {
+      position: relative;
+      z-index: 2;
+      width: min(92vw, 760px);
+      padding: 56px 32px;
+      text-align: center;
+      background: #fff4d6;
+      border: 6px solid #d6a84f;
+      border-radius: 28px;
+      box-shadow: 0 18px 50px rgba(80, 0, 0, 0.35);
+    }
+
+    h1 {
+      margin-bottom: 30px;
+      color: #8c1d1d;
+      font-size: clamp(28px, 6vw, 44px);
+      letter-spacing: 4px;
+    }
+
+    .time {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .unit {
+      min-width: 92px;
+      padding: 20px 14px;
+      background: #fffaf0;
+      border-radius: 18px;
+      box-shadow: inset 0 -3px 0 #e8c982;
+    }
+
+    .num {
+      display: block;
+      color: #b51f1f;
+      font-size: clamp(38px, 9vw, 64px);
+      font-weight: 700;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .label {
+      display: block;
+      margin-top: 6px;
+      color: #8a6a35;
+      font-size: 18px;
+    }
+
+    .colon {
+      color: #b51f1f;
+      font-size: clamp(32px, 7vw, 52px);
+      font-weight: 700;
+    }
+
+    .done {
+      display: none;
+      color: #b51f1f;
+      font-size: clamp(26px, 6vw, 42px);
+      font-weight: 700;
+    }
+
+    .corner {
+      position: fixed;
+      bottom: 18px;
+      z-index: 1;
+      width: 150px;
+      pointer-events: none;
+    }
+
+    .bingo {
+      left: 24px;
+      color: #ffe39a;
+      font-size: 30px;
+      font-weight: 800;
+      letter-spacing: 2px;
+      text-shadow: 0 3px 8px rgba(0, 0, 0, 0.3);
+    }
+
+    .cats {
+      right: 20px;
+      width: 180px;
+    }
+
+    @media (max-width: 600px) {
+      .card {
+        padding: 40px 18px;
+      }
+
+      .unit {
+        min-width: 68px;
+        padding: 14px 8px;
+      }
+
+      .corner.bingo {
+        left: 12px;
+        bottom: 10px;
+        font-size: 22px;
+      }
+
+      .cats {
+        right: 8px;
+        bottom: 8px;
+        width: 120px;
+      }
+    }
+  </style>
 </head>
 <body>
-<div class="stage">
-  <div class="poster"></div>
+  <main class="card">
+    <h1>等待吉时</h1>
 
-  <!--左下角布鲁伊宾果Bingo-->
-  <svg class="bingo" viewBox="0 0 100 100">
-    <circle cx="50" cy="48" r="36" fill="#d48038"/>
-    <ellipse cx="22" cy="24" rx="10" ry="16" fill="#d48038"/>
-    <ellipse cx="78" cy="24" rx="10" ry="16" fill="#d48038"/>
-    <ellipse cx="50" cy="56" rx="24" ry="20" fill="#f8ddbc"/>
-    <circle cx="38" cy="44" r="4.2" fill="#222"/>
-    <circle cx="62" cy="44" r="4.2" fill="#222"/>
-    <circle cx="39" cy="43" r="1.6" fill="#fff"/>
-    <circle cx="63" cy="43" r="1.6" fill="#fff"/>
-    <ellipse cx="50" cy="54" rx="5" ry="3.4" fill="#222"/>
-    <path d="M44 62 Q50 68 56 62" stroke="#222" fill="none" stroke-width="2.2"/>
-  </svg>
-
-  <!--右下角1：狸白猫-->
-  <svg class="cat1" viewBox="0 0 100 100">
-    <circle cx="50" cy="46" r="34" fill="#fefefe"/>
-    <path d="M28 32 Q38 22 48 30 M32 44 Q42 34 52 42 M55 28 Q65 20 72 32" stroke="#887766" fill="none" stroke-width="2.8"/>
-    <ellipse cx="26" cy="22" rx="8" ry="13" fill="#fefefe" stroke="#887766" stroke-width="2"/>
-    <ellipse cx="74" cy="22" rx="8" ry="13" fill="#fefefe" stroke="#887766" stroke-width="2"/>
-    <circle cx="36" cy="42" r="3.8" fill="#ddaa22"/>
-    <circle cx="64" cy="42" r="3.8" fill="#ddaa22"/>
-    <circle cx="36" cy="42" r="1.4" fill="#222"/>
-    <circle cx="64" cy="42" r="1.4" fill="#222"/>
-    <ellipse cx="50" cy="52" rx="4" ry="2.8" fill="#ff8899"/>
-    <path d="M43 58 Q50 64 57 58" stroke="#333" fill="none" stroke-width="2"/>
-  </svg>
-
-  <!--右下角2：三花猫-->
-  <svg class="cat2" viewBox="0 0 100 100">
-    <circle cx="50" cy="46" r="34" fill="#fff"/>
-    <path d="M30 30 C38 12 52 20 48 36" fill="#ff9944"/>
-    <path d="M62 28 C74 14 80 32 68 40" fill="#333"/>
-    <path d="M32 54 C22 64 36 76 46 66" fill="#ff9944"/>
-    <ellipse cx="24" cy="20" rx="9" ry="14" fill="#fff"/>
-    <ellipse cx="76" cy="20" rx="9" ry="14" fill="#fff"/>
-    <circle cx="38" cy="42" r="3.6" fill="#222"/>
-    <circle cx="62" cy="42" r="3.6" fill="#222"/>
-    <ellipse cx="50" cy="52" rx="4" ry="2.8" fill="#ff8899"/>
-    <path d="M42 58 Q50 63 58 58" stroke="#222" fill="none" stroke-width="2"/>
-  </svg>
-
-  <!--倒计时数字容器-->
-  <div class="countdown">
-    <div class="unit">
-      <div class="num" id="d">00</div>
-      <div class="label">天</div>
+    <div class="time" id="countdown">
+      <div class="unit">
+        <span class="num" id="days">00</span>
+        <span class="label">天</span>
+      </div>
+      <span class="colon">:</span>
+      <div class="unit">
+        <span class="num" id="hours">00</span>
+        <span class="label">时</span>
+      </div>
+      <span class="colon">:</span>
+      <div class="unit">
+        <span class="num" id="minutes">00</span>
+        <span class="label">分</span>
+      </div>
+      <span class="colon">:</span>
+      <div class="unit">
+        <span class="num" id="seconds">00</span>
+        <span class="label">秒</span>
+      </div>
     </div>
-    <div class="unit">
-      <div class="num" id="h">00</div>
-      <div class="label">时</div>
-    </div>
-    <div class="unit">
-      <div class="num" id="m">00</div>
-      <div class="label">分</div>
-    </div>
-    <div class="unit">
-      <div class="num" id="s">00</div>
-      <div class="label">秒</div>
-    </div>
-  </div>
 
-  <!--归零后显示文字-->
-  <div class="elapsed" id="el">🎉吉时已到，开席啦！🎉</div>
-</div>
+    <div class="done" id="done">🎉吉时已到，开席啦！🎉</div>
+  </main>
 
-<script>
-//目标开席时间：2027‑01‑01 12:00:00
-const target = new Date("2027‑01‑01T12:00:00+08:00").getTime();
-const domD = document.getElementById("d");
-const domH = document.getElementById("h");
-const domM = document.getElementById("m");
-const domS = document.getElementById("s");
-const domCountWrap = document.querySelector(".countdown");
-const domEl = document.getElementById("el");
+  <div class="corner bingo">宾果</div>
 
-function pad(n){ return String(n).padStart(2,"0"); }
-
-function tick(){
-  const now = Date.now();
-  const diff = target - now;
-  if(diff <= 0){
-    domCountWrap.style.display = "none";
-    domEl.style.display = "flex";
-    return;
-  }
-  const day = Math.floor(diff/(1000*60*60*24));
-  const hr  = Math.floor((diff%(1000*60*60*24))/(1000*60*60));
-  const min = Math.floor((diff%(1000*60*60))/(1000*60));
-  const sec = Math.floor((diff%(1000*60))/1000);
-  domD.innerText = pad(day);
-  domH.innerText = pad(hr);
-  domM.innerText = pad(min);
-  domS.innerText = pad(sec);
-}
-tick();
-setInterval(tick, 1000);
-</script>
-</body>
-</html>
+  <svg class="corner cats" viewBox="0 0 220 150" aria-label="狸白猫和三花猫">
+    <!-- 狸白猫 -->
+    <g>
+      <path d="M35 105 Q20 80 35 60" fill="none" stroke="#8a8a8a" stroke-width="13" stroke-linecap="round"/>
+      <ellipse cx="68" cy="96" rx="38" ry="34" fill="#f8f8f8"/>
+      <circle cx="68" cy="58" r="30" fill="#f8f8f8"/>
+      <path d="M45 42 L40 20 L62 35 Z" fill="#f8f8f8"/>
+      <path d="M91 42 L96 20 L74 35 Z" fill="#
